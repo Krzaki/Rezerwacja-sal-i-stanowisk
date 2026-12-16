@@ -1,4 +1,5 @@
-const { escapeHtml, toDateString }=require('./Reservable.js');
+const { escapeHtml }=require('./Reservable.js');
+const { toDateString }=require('./reservation.js');
 
 function replaceRoomTable(template,rooms){
     const list=`<ul>${rooms.map(room => room.to_list_item()).join("")}</ul>`;

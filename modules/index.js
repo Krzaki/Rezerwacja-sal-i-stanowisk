@@ -1,10 +1,9 @@
 const http=require('http');
 const fs=require('fs');
 const path=require('path');
-const { Reservable, Reservation, escapeHtml }=require('./Reservable.js');
-const { replaceRoomTable, replaceReservationForm, toDateString }=require('./replaceTemplate.js');
-
-const { addReservation }=require('./reservations.js');
+const { Reservable, escapeHtml }=require('./Reservable.js');
+const { Reservation }=require('./reservation.js');
+const { replaceRoomTable, replaceReservationForm }=require('./replaceTemplate.js');
 
 const index=fs.readFileSync(path.join(__dirname,"..","public","index.html"),"utf-8");
 const reservation=fs.readFileSync(path.join(__dirname,"..","public","reservation.html"),"utf-8");
