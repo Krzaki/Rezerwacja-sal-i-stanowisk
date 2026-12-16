@@ -1,0 +1,25 @@
+
+[
+  {
+    "name": "Sala 101",
+    "start_hour": 8,
+    "end_hour": 18,
+    "children": [
+      {
+        "name": "Stanowisko 1",
+        "start_hour": 8,
+        "end_hour": 18
+      },
+      {
+        "name": "Stanowisko 2",
+        "start_hour": 8,
+        "end_hour": 16
+      }
+    ]
+  },
+  {
+    "name": "Sala 102",
+    "start_hour": 10,
+    "end_hour": 20
+  }
+]

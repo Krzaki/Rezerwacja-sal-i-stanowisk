@@ -1,0 +1,16 @@
+[
+    {
+        "room": "Stanowisko 1",
+        "login": "w",
+        "date": "2026-12-17",
+        "start_hour": 14,
+        "end_hour": 18
+    },
+    {
+        "room": "Stanowisko 2",
+        "login": "w",
+        "date": "2026-12-17",
+        "start_hour": 12,
+        "end_hour": 16
+    }
+]
