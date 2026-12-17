@@ -1,0 +1,12 @@
+{
+  "name": "rezerwacje",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node modules/index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
