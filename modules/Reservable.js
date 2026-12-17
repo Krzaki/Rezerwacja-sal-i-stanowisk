@@ -9,7 +9,7 @@ class Reservable{
         this.end_hour=end_hour;
         this.children=children;
     }
-
+    // ai: claude
     // zamienia zwykły obiekt z JSON-a (razem z dziećmi) na Reservable
     static fromJSON(data){
         const children=(data.children || []).map(child => Reservable.fromJSON(child));
@@ -24,7 +24,7 @@ class Reservable{
             children : this.children
         };
     }
-
+    // z pomocą ai: claude (tworzenie url)
     to_list_item(){
         let output=`<li><a href="/reservation?name=${encodeURIComponent(this.name)}">${escapeHtml(this.name)}</a>`;
         if (this.children.length>0){
@@ -38,7 +38,7 @@ class Reservable{
         return output;
     }
 }
-
+// ai: claude
 function escapeHtml(text){
     return String(text)
         .replace(/&/g,"&amp;")

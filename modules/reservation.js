@@ -11,7 +11,7 @@ class Reservation{
         this.start_hour=start_hour;
         this.end_hour=end_hour;
     }
-
+    // ai: claude
     // zwraca komunikat błędu albo null, gdy dane są poprawne
     validate(room){
         const { login, date, start_hour:start, end_hour:end }=this;
@@ -28,19 +28,20 @@ class Reservation{
         }
         return null;
     }
-
+    // ai: claude
+    // zwraca wszystkie rezerwacje z pliku, tworząc obiekty Reservation
     static loadAll(){
         // brak pliku = jeszcze nie ma rezerwacji
         if(!fs.existsSync(Reservation.filePath)) return [];
         return JSON.parse(fs.readFileSync(Reservation.filePath,"utf-8"))
             .map(r => new Reservation(r.room,r.login,r.date,r.start_hour,r.end_hour));
     }
-
+    // ai: claude
     // nazwy sali/stanowiska i wszystkiego, co się w niej znajduje
     static namesInside(room){
         return [room.name, ...room.children.flatMap(child => Reservation.namesInside(child))];
     }
-
+    // ai: claude
     // konflikt: ten sam obiekt, jego część albo całość, w której się znajduje
     static sharesSpace(rooms,first,second){
         return rooms.some(room =>
@@ -48,7 +49,7 @@ class Reservation{
             (room.name===second && Reservation.namesInside(room).includes(first)) ||
             Reservation.sharesSpace(room.children,first,second));
     }
-
+    // ai: claude
     collidesWith(other,rooms){
         // 8-10 i 10-12 się nie kolidują
         return this.date===other.date &&
@@ -56,7 +57,7 @@ class Reservation{
             this.end_hour>other.start_hour &&
             Reservation.sharesSpace(rooms,this.room,other.room);
     }
-
+    // ai: claude
     // zwraca kolidującą rezerwację albo null, gdy udało się zapisać
     save(rooms){
         const all=Reservation.loadAll();
@@ -70,7 +71,7 @@ class Reservation{
         return null;
     }
 }
-
+// ai: claude
 // data w czasie lokalnym serwera jako RRRR-MM-DD (toISOString dałby datę UTC)
 function toDateString(date){
     const month=String(date.getMonth()+1).padStart(2,"0");

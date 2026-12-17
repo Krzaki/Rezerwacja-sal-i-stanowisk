@@ -1,12 +1,14 @@
 const { escapeHtml }=require('./Reservable.js');
 const { toDateString }=require('./reservation.js');
 
+// ai: claude
 function replaceRoomTable(template,rooms){
     const list=`<ul>${rooms.map(room => room.to_list_item()).join("")}</ul>`;
     // funkcja jako drugi argument, żeby znaki "$" w nazwach nie były interpretowane
     return template.replace('{{ROOM_TABLE}}',() => list);
 }
 
+// ai: claude
 function hourOptions(from,to){
     let output='<option value="">--</option>';
     for(let hour=from; hour<=to; hour++){
@@ -15,6 +17,7 @@ function hourOptions(from,to){
     return output;
 }
 
+// ai: claude
 // tymczasowo: formularz w miejscu {{HOURS}}
 function replaceReservationForm(template,room){
     const form=`<form method="POST" action="/reservation?name=${encodeURIComponent(room.name)}">

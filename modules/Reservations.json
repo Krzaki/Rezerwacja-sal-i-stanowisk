@@ -12,5 +12,12 @@
         "date": "2026-12-17",
         "start_hour": 12,
         "end_hour": 16
+    },
+    {
+        "room": "Sala 102",
+        "login": "Wojtek",
+        "date": "2026-12-18",
+        "start_hour": 10,
+        "end_hour": 20
     }
 ]

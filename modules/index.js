@@ -8,12 +8,12 @@ const { replaceRoomTable, replaceReservationForm }=require('./replaceTemplate.js
 const index=fs.readFileSync(path.join(__dirname,"..","public","index.html"),"utf-8");
 const reservation=fs.readFileSync(path.join(__dirname,"..","public","reservation.html"),"utf-8");
 const roomsPath=path.join(__dirname,"..","Rooms.json");
-
+// ai: claude   
 // czytane przy każdym żądaniu, więc zmiany w Rooms.json widać po odświeżeniu strony
 function loadRooms(){
     return JSON.parse(fs.readFileSync(roomsPath,"utf-8")).map(room => Reservable.fromJSON(room));
 }
-
+// ai: claude
 // szuka sali lub stanowiska po nazwie, także wśród dzieci
 function findRoom(rooms,name){
     for(const room of rooms){
@@ -55,7 +55,7 @@ const server=http.createServer((req,res)=>{
         res.end('<h1>Server Error</h1>');
     }
 });
-
+// ai: claude
 // odbiera dane z formularza i zapisuje rezerwację
 function handleReservation(req,res,room,rooms){
     let body="";
@@ -98,7 +98,7 @@ function handleReservation(req,res,room,rooms){
 }
 
 // Start Server
-const port=5000;
+const port=process.env.PORT || 5000;
 server.listen(port,()=>{
     console.log(`Server is running on http://localhost:${port}`);
 });
